@@ -30,7 +30,7 @@ def jobpage(fname,cls,eyebrow,h1,seo_title,seo_desc,intro,facts,roles,week,steps
     page(fname,seo_title,seo_desc,body)
 
 jobpage("praca-niepelny-etat.html","jh1","Niepełny etat","Praca na część etatu: wymiar, grafik i co sprawdzić",
-"Niepełny etat w Polsce: wymiar, urlop i płaca minimalna | WorkNest PL",
+"Niepełny etat w Polsce: wymiar, urlop i płaca minimalna | AlignNimb",
 "Poradnik o pracy na część etatu w Polsce: typowe role, przykładowy tydzień i co sprawdzić w umowie, na pasku wypłaty i w grafiku.",
 "Większość osób bierze niepełny etat obok studiów, opieki albo głównej pracy. Przydatne pytania są przyziemne: które zmiany, kto układa grafik i czy po dojeździe kwota nadal ma sens.",
 [("Wymiar","Ułamek pełnego etatu, na przykład 1/2 albo 3/4"),("Gdzie","Sklep, biuro, czasem dom"),("Umowa","Pracownik, umowa o pracę"),("ZUS i PIT","Pracodawca zgłasza i pobiera zaliczkę"),("Dla kogo","Studenci, rodzice, opiekunowie, osoby dokładające dochód")],
@@ -44,7 +44,7 @@ jobpage("praca-niepelny-etat.html","jh1","Niepełny etat","Praca na część eta
 [("artykul-zus.html","ZUS i pasek z wypłaty","Co widać na pasku"),("artykul-ogloszenie.html","Jak czytać ogłoszenie","Wymiar, brutto, umowa"),("praca-z-domu.html","Praca z domu","Kolejny poradnik")])
 
 jobpage("praca-z-domu.html","jh2","Praca z domu","Praca z domu: godziny, sprzęt i czego dopytać",
-"Praca z domu w Polsce: godziny, sprzęt i rodzaj umowy | WorkNest PL",
+"Praca z domu w Polsce: godziny, sprzęt i rodzaj umowy | AlignNimb",
 "Poradnik o pracy z domu w Polsce: typowe role, przykładowy tydzień i pytania o umowę, sprzęt oraz to, kto płaci za internet.",
 "Praca z domu to najczęściej obsługa, administracja albo księgowość na ustalonych godzinach. Różnica między dobrą a słabą rolą siedzi w szczegółach: sprzęt, czas reakcji i rodzaj umowy.",
 [("Godziny","Ustalone, część albo pełen etat"),("Gdzie","Dom"),("Umowa","Zwykle pracownik"),("ZUS","Zwykle jak przy etacie, jeśli to umowa o pracę"),("Dla kogo","Rodzice, opiekunowie, osoby, którym odpada codzienny dojazd")],
@@ -58,7 +58,7 @@ jobpage("praca-z-domu.html","jh2","Praca z domu","Praca z domu: godziny, sprzęt
 [("praca-zdalna.html","Praca zdalna","Więcej o pracy zdalnej"),("artykul-formy.html","Etat, hybryda, zlecenie","Co znaczą słowa"),("artykul-wniosek.html","Wniosek o pracę zdalną","Gdy już masz etat")])
 
 jobpage("praca-zdalna.html","jh3","Praca zdalna","Praca zdalna: godziny, strona umowy i podatek",
-"Praca zdalna w Polsce: hybryda, godziny i rodzaj umowy | WorkNest PL",
+"Praca zdalna w Polsce: hybryda, godziny i rodzaj umowy | AlignNimb",
 "Poradnik o pracy zdalnej w Polsce: role, wspólne godziny, pytanie o to, kto jest pracodawcą, oraz różnica między etatem a B2B.",
 "Role zdalne częściej premiują konkretną umiejętność. Część jest w polskim centrum usług, część w zespole z innego kraju. Dla osoby mieszkającej tutaj liczy się, kto jest stroną umowy, które godziny musisz być dostępny i jak wygląda podatek.",
 [("Godziny","Pełny albo niepełny etat"),("Gdzie","Uzgodnione miejsce, czasem hybryda"),("Umowa","Pracownik albo umowa B2B"),("ZUS","Zależy od tego, kto zatrudnia i na jakiej umowie"),("Dla kogo","Osoby z umiejętnością, które pracują bez nadzoru")],
@@ -72,7 +72,7 @@ jobpage("praca-zdalna.html","jh3","Praca zdalna","Praca zdalna: godziny, strona 
 [("praca-freelance.html","Zlecenie i B2B","Gdy wolisz fakturę"),("artykul-cv.html","CV","Pokaż samodzielną robotę"),("praca-online.html","Praca online","Całość przez internet")])
 
 jobpage("praca-online.html","jh4","Praca online","Praca online: kto płaci i na jakich zasadach",
-"Praca online w Polsce: korepetycje, moderacja i na co uważać | WorkNest PL",
+"Praca online w Polsce: korepetycje, moderacja i na co uważać | AlignNimb",
 "Poradnik o pracy online w Polsce: korepetycje, moderacja, obsługa sklepu, przykładowy tydzień i pytania o to, kto płaci.",
 "Praca online rozciąga się od korepetycji po moderację i sprawdzanie informacji. Skoro rozrzut jest tak duży, najważniejsze jest to, kto płaci i na jakiej umowie. Reszta jest dodatkiem.",
 [("Godziny","Bloki albo stałe sesje"),("Gdzie","Przez internet"),("Umowa","Etat albo zlecenie, różnie"),("ZUS","Zależy od umowy"),("Dla kogo","Osoby, które chcą krótkie bloki przy ekranie")],
@@ -86,7 +86,7 @@ jobpage("praca-online.html","jh4","Praca online","Praca online: kto płaci i na 
 [("praca-z-domu.html","Praca z domu","Stałe godziny u siebie"),("praca-freelance.html","Zlecenie i B2B","Gdy sam bierzesz klientów"),("artykul-ogloszenie.html","Jak czytać ogłoszenie","Stawka i umowa")])
 
 jobpage("praca-freelance.html","jh5","Zlecenie i B2B","Zlecenie, dzieło i działalność: od czego zacząć",
-"Zlecenie, dzieło i B2B w Polsce: umowa, PIT i ZUS | WorkNest PL",
+"Zlecenie, dzieło i B2B w Polsce: umowa, PIT i ZUS | AlignNimb",
 "Poradnik o zleceniu, umowie o dzieło, działalności nierejestrowanej i JDG: klienci, umowa, faktura, podatek i składki.",
 "Własne zlecenia zamieniają pasek z wypłaty na kontrolę nad tygodniem. W zamian umowa, rachunek albo faktura, podatek i często ZUS zostają po twojej stronie.",
 [("Godziny","Ustalasz sam"),("Gdzie","Dowolnie, byle oddać pracę na czas"),("Umowa","Zlecenie, dzieło albo działalność"),("ZUS","Zależy od umowy. Przy JDG płacisz sam"),("Dla kogo","Osoby z portfolio albo wąską umiejętnością")],
@@ -100,7 +100,7 @@ jobpage("praca-freelance.html","jh5","Zlecenie i B2B","Zlecenie, dzieło i dzia�
 [("praca-zdalna.html","Praca zdalna","Gdy wolisz etat"),("artykul-formy.html","Rodzaje umów","Etat a zlecenie"),("dorabianie.html","Dorabianie","Porównanie dróg")])
 
 jobpage("dorabianie.html","jh6","Dorabianie","Jak dołożyć dochód: drogi obok siebie",
-"Dorabianie w Polsce: etat, praca z domu, zlecenie | WorkNest PL",
+"Dorabianie w Polsce: etat, praca z domu, zlecenie | AlignNimb",
 "Porównanie dróg dorabiania w Polsce: niepełny etat, praca z domu, praca online i zlecenie, z kalkulatorem godzin bez obietnicy kwoty.",
 "Osoby, które chcą dołożyć dochód, zwykle wybierają jedną z czterech dróg: niepełny etat, pracę z domu, pracę online albo zlecenie. Każda pasuje do innych godzin i innej potrzeby spokoju wypłaty.",
 [("Drogi","Etat na część, praca z domu, online, zlecenie"),("Czas","Od kilku godzin w tygodniu"),("Start","Najpierw godziny, potem forma"),("Pieniądze","Zależą od roli i godzin, nikt ich nie gwarantuje")],

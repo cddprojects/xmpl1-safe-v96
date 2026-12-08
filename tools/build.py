@@ -1,13 +1,17 @@
 """Generates the Polish static pages in ../site from shared header/footer partials."""
 import pathlib
-OUT = pathlib.Path(__file__).resolve().parent.parent / "site"
+import shutil
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / "site"
+OUT.mkdir(exist_ok=True)
 WRITTEN = set()
 
 NAV = [("index.html","Główna"),("knowledge-hub.html","Artykuły"),("jobs.html","Formy pracy"),
        ("services.html","Poradniki"),("about.html","O nas"),("contact.html","Kontakt")]
 
-LOGO = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="oklch(37% .075 178)"/><path d="M6 16.500L16 7l10 9.500" stroke="oklch(97.6% .009 88)" stroke-width="2.400" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M9.500 15v9h13v-9" fill="oklch(97.6% .009 88)"/><circle cx="16" cy="19.500" r="2.400" fill="oklch(60% .19 32)"/></svg>'
-EMAIL = "kontakt@worknest.pl"
+LOGO = '<img src="favicon.svg" width="32" height="32" alt="">'
+EMAIL = "kontakt@alignnimb.com"
 
 def icon(p):
     return f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
@@ -43,7 +47,7 @@ def page(fname, title, desc, body, extra_head=""):
 <body{body_class}>
 <a class="skip" href="#main">Przejdź do treści</a>
 <header class="site-header"><div class="wrap nav">
-<a class="brand" href="index.html">{LOGO}Work<em>Nest</em> PL</a>
+<a class="brand" href="index.html">{LOGO}<span>Align<em>Nimb</em></span></a>
 <button class="menu-btn" aria-expanded="false" aria-controls="nav-list" aria-label="Otwórz menu"><span class="bars" aria-hidden="true"></span></button>
 <ul id="nav-list">{nav}</ul>
 </div></header>
@@ -52,13 +56,13 @@ def page(fname, title, desc, body, extra_head=""):
 </main>
 <footer class="site-footer"><div class="wrap">
 <div class="foot-grid">
-<div><a class="brand" href="index.html">{LOGO}Work<em>Nest</em> PL</a>
+<div><a class="brand" href="index.html">{LOGO}<span>Align<em>Nimb</em></span></a>
 <p style="margin-top:1rem;max-width:36ch">Niezależne artykuły o rynku pracy w Polsce: umowy, branże, praca zdalna i dorabianie.</p></div>
 <div><h4>Na stronie</h4><ul><li><a href="services.html">Poradniki</a></li><li><a href="jobs.html">Formy pracy</a></li><li><a href="knowledge-hub.html">Artykuły</a></li><li><a href="glossary.html">Słownik</a></li><li><a href="faq.html">Pytania</a></li></ul></div>
 <div><h4>Redakcja</h4><ul><li><a href="about.html">O nas</a></li><li><a href="contact.html">Kontakt</a></li><li><a href="privacy.html">Prywatność</a></li><li><a href="disclaimer.html">Zastrzeżenie</a></li></ul></div>
 </div>
-<div class="legal"><p>WorkNest PL to serwis informacyjny. Nie jesteśmy agencją zatrudnienia, nie publikujemy ofert i nie pośredniczymy w rekrutacji. Nie jesteśmy powiązani z urzędami ani z portalami ogłoszeniowymi. Teksty to informacje ogólne, nie porada prawna, podatkowa ani kadrowa. Szczegóły potwierdź w Państwowej Inspekcji Pracy, ZUS albo Krajowej Administracji Skarbowej. Oszustwo zgłoś na cert.pl. W nagłym przypadku dzwoń na 112. Informacja o rynku pracy: Zielona Linia <strong>19524</strong>.</p>
-<p>&copy; 2026 WorkNest PL &middot; publikacja internetowa &middot; Warszawa &middot; {EMAIL}</p></div>
+<div class="legal"><p>AlignNimb to serwis informacyjny. Nie jesteśmy agencją zatrudnienia, nie publikujemy ofert i nie pośredniczymy w rekrutacji. Nie jesteśmy powiązani z urzędami ani z portalami ogłoszeniowymi. Teksty to informacje ogólne, nie porada prawna, podatkowa ani kadrowa. Szczegóły potwierdź w Państwowej Inspekcji Pracy, ZUS albo Krajowej Administracji Skarbowej. Oszustwo zgłoś na cert.pl. W nagłym przypadku dzwoń na 112. Informacja o rynku pracy: Zielona Linia <strong>19524</strong>.</p>
+<p>&copy; 2026 AlignNimb &middot; publikacja internetowa &middot; Warszawa &middot; {EMAIL}</p></div>
 </div></footer>
 <script src="js/main.js"></script>
 </body></html>'''
@@ -120,7 +124,7 @@ def card(href,label,t,d,m="5 min"):
     return f'<article class="post reveal">{thumb(href)}<div class="meta"><span class="cat">{label}</span><span>{m}</span></div><h3><a href="{href}">{t}</a></h3><p>{EXC.get(href,d)}</p></article>'
 def tile_s(href,t,d): return f'<a class="mini reveal" href="{href}"><b>{t}</b><span>{d}</span></a>'
 
-page("index.html","Rynek pracy w Polsce: etat, praca z domu, zlecenie | WorkNest PL",
+page("index.html","Rynek pracy w Polsce: etat, praca z domu, zlecenie | AlignNimb",
 "Niezależne artykuły o polskim rynku pracy: branże, umowy, praca zdalna i dorabianie. Bez obietnic zarobku i bez ofert pracy.",f'''
 <section class="hero"><div class="wrap hero-grid">
 <div class="hero-copy">
@@ -248,10 +252,10 @@ jobs_body+='''<section id="dorabianie"><div class="wrap"><div class="head"><span
 <div class="type"><span class="n">02</span><h3>Strona kariery firmy</h3><p>Wejdź na adres, który sam znalazłeś, nie na link z SMS-a. W IT ogłoszenia bywają też na No Fluff Jobs i Just Join IT.</p></div>
 <div class="type"><span class="n">03</span><h3><a href="https://stor.praca.gov.pl/portal/#/kraz" rel="noopener">Krajowy Rejestr Agencji Zatrudnienia</a></h3><p>Zanim podasz dane agencji, sprawdź wpis w KRAZ. Legalna agencja nie bierze od ciebie pieniędzy za znalezienie pracy w Polsce.</p></div>
 </div></div></section>'''
-page("jobs.html","Formy pracy w Polsce: etat, zdalnie, zlecenie, B2B | WorkNest PL",
+page("jobs.html","Formy pracy w Polsce: etat, zdalnie, zlecenie, B2B | AlignNimb",
 "Porównanie niepełnego etatu, pracy z domu, pracy zdalnej, zlecenia i B2B: godziny, składki i pytania przed podpisaniem umowy.",jobs_body)
 
-page("services.html","Poradniki o pracy i kalkulator godzin | WorkNest PL","Darmowe poradniki i kalkulator godzin o niepełnym etacie, pracy z domu, pracy zdalnej i zleceniu. Bez rejestracji i bez obietnicy zarobku.",
+page("services.html","Poradniki o pracy i kalkulator godzin | AlignNimb","Darmowe poradniki i kalkulator godzin o niepełnym etacie, pracy z domu, pracy zdalnej i zleceniu. Bez rejestracji i bez obietnicy zarobku.",
 head("Poradniki","Co tu publikujemy.","Artykuły, porównania i kalkulator. Bez rejestracji i bez opłat.")+f'''
 <section><div class="wrap">
 <div class="tiles">
@@ -288,7 +292,7 @@ cards=""
 for cat,label,href,t,d,m,feat in posts:
     body_=f'<div><div class="meta"><span class="cat">{label}</span><span>{m}</span></div><h3><a href="{href}">{t}</a></h3><p>{EXC.get(href,d)}</p>{"<a class=\"btn btn-warm\" href=\""+href+"\">Czytaj</a>" if feat else ""}</div>'
     cards+=f'<article class="post{" feature" if feat else ""}" data-cat="{cat}">{thumb(href, not feat)}{body_}</article>'
-page("knowledge-hub.html","Artykuły o rynku pracy w Polsce | WorkNest PL","Artykuły o branżach, zawodach, szkoleniach, pracy zdalnej i dorabianiu w Polsce.",
+page("knowledge-hub.html","Artykuły o rynku pracy w Polsce | AlignNimb","Artykuły o branżach, zawodach, szkoleniach, pracy zdalnej i dorabianiu w Polsce.",
 head("Artykuły","Rynek pracy w Polsce, bez obietnic.","Branże, umowy, szkolenia i dorabianie. Przy liczbach podajemy źródło.")+f'''
 <section><div class="wrap">
 <div class="filters" role="group" aria-label="Filtruj artykuły">
@@ -321,7 +325,7 @@ def article(fname,title,desc,cat,body):
     if fname in IMG:
         f,alt=IMG[fname]
         hero=f'<div class="wrap article"><figure class="hero-img"><img src="img/{f}" alt="{alt}" width="1280" height="720"></figure></div>'
-    page(fname,title+" | WorkNest PL",desc,f'''{head(cat,title)}
+    page(fname,title+" | AlignNimb",desc,f'''{head(cat,title)}
 {hero}<section style="padding-top:2rem"><div class="wrap article">{body}
 <p style="margin-top:2.5rem"><a href="knowledge-hub.html">&larr; Wróć do artykułów</a></p></div></section>''')
 
@@ -393,7 +397,7 @@ flags=["Napisali pierwsi na WhatsAppie, Telegramie, Messengerze albo SMS-em, cho
 "Proszą o PESEL, zdjęcie dowodu, kod BLIK, login do banku albo kod z mObywatel.",
 "Rozmowa jest tylko na czacie albo proszą o użyczenie konta bankowego."]
 lis="".join(f'<li><label><input type="checkbox"> <span>{f}</span></label></li>' for f in flags)
-page("scam-check.html","Czy to ogłoszenie wygląda podejrzanie | WorkNest PL","Zaznacz sygnały w ofercie pracy. Podpowiedź zostaje w twojej przeglądarce.",
+page("scam-check.html","Czy to ogłoszenie wygląda podejrzanie | AlignNimb","Zaznacz sygnały w ofercie pracy. Podpowiedź zostaje w twojej przeglądarce.",
 head("Oszustwa","Czy to ogłoszenie wygląda podejrzanie?","Zaznacz to, co pasuje. Nic nie jest zapisywane ani wysyłane.")+f'''
 <section><div class="wrap split">
 <div><ul class="check" id="scam-check">{lis}</ul>
@@ -432,14 +436,14 @@ terms=[("Brutto","Kwota przed podatkiem i składkami, które prawo każe pobrać
 ("Zakaz konkurencji","Zapis, który ogranicza dorabianie albo pracę dla podobnej firmy. Przeczytaj go w głównej umowie, zanim weźmiesz drugie zajęcie."),
 ("Słup","Osoba, której konto służy do przepuszczania pieniędzy z oszustwa, czasem „tylko na chwilę”. To ryzyko odpowiedzialności karnej.")]
 tl="".join(f'<div class="term"><dt>{a}</dt><dd>{b}</dd></div>' for a,b in terms)
-page("glossary.html","Słownik ogłoszeń o pracę | WorkNest PL","Co znaczą etat, zlecenie, B2B, hybryda, brutto i KRAZ w polskich ogłoszeniach.",
+page("glossary.html","Słownik ogłoszeń o pracę | AlignNimb","Co znaczą etat, zlecenie, B2B, hybryda, brutto i KRAZ w polskich ogłoszeniach.",
 head("Słownik","Słowa z ogłoszeń, po ludzku.")+f'''
 <section><div class="wrap" style="max-width:860px">
 <label for="glossary-search" class="eyebrow">Szukaj</label>
 <input id="glossary-search" class="search" type="search" placeholder="Na przykład ZUS albo hybryda" autocomplete="off">
 <dl class="glossary">{tl}</dl><p id="glossary-empty" hidden>Nic nie pasuje. <a href="contact.html">Napisz, czego brakuje.</a></p></div></section>''')
 
-faqs=[("Czy WorkNest PL publikuje oferty pracy?","Nie. Opisujemy formy pracy i przepisy w skrócie. Aktualne oferty są na oferty.praca.gov.pl, na stronach karier firm i w prywatnych serwisach ogłoszeniowych. Nie jesteśmy z nimi powiązani."),
+faqs=[("Czy AlignNimb publikuje oferty pracy?","Nie. Opisujemy formy pracy i przepisy w skrócie. Aktualne oferty są na oferty.praca.gov.pl, na stronach karier firm i w prywatnych serwisach ogłoszeniowych. Nie jesteśmy z nimi powiązani."),
 ("Czy korzystanie z serwisu coś kosztuje?","Nie. Teksty i kalkulator są bezpłatne, bez rejestracji. Nikomu nie płać za „przyjęcie do pracy”."),
 ("Jak szukać pracy na część etatu?","Filtruj wymiar etatu w publicznych ofertach i na stronach firm, które sam otworzysz. W poradniku o niepełnym etacie jest lista pytań przed podpisem."),
 ("Czy praca z domu w Polsce jest realna?","Tak. Obsługa klienta, administracja, księgowość i część ról specjalistycznych dzieje się z domu. Uczciwy pracodawca płaci za opisany zakres i nie każe wpłacać, żeby zacząć."),
@@ -450,13 +454,13 @@ faqs=[("Czy WorkNest PL publikuje oferty pracy?","Nie. Opisujemy formy pracy i p
 ("Czy mogę wnioskować o pracę zdalną?","Pracownik może złożyć wniosek. Zgoda nie jest automatyczna. Okazjonalnie limit wynosi 24 dni w roku. Część osób, między innymi w ciąży i opiekujących się małym dzieckiem, ma mocniejszą pozycję. Katalog i terminy sprawdź w Kodeksie pracy albo w PIP."),
 ("Jak sprawdzić agencję?","Wpis w Krajowym Rejestrze Agencji Zatrudnienia na stor.praca.gov.pl. Legalna agencja nie pobiera od osoby szukającej pracy opłaty za pośrednictwo w Polsce.")]
 fl="".join(f'<details><summary>{q}</summary><p>{a}</p></details>' for q,a in faqs)
-page("faq.html","Pytania o etat, pracę z domu i zlecenie | WorkNest PL","Krótkie odpowiedzi o niepełnym etacie, pracy zdalnej, zleceniu, B2B i dorabianiu w Polsce.",
+page("faq.html","Pytania o etat, pracę z domu i zlecenie | AlignNimb","Krótkie odpowiedzi o niepełnym etacie, pracy zdalnej, zleceniu, B2B i dorabianiu w Polsce.",
 head("Pytania","Krótkie odpowiedzi.")+f'<section><div class="wrap" style="max-width:820px">{fl}<p style="margin-top:2rem">Nie ma twojego pytania? <a href="contact.html">Napisz</a>.</p></div></section>')
 
-page("about.html","O nas | WorkNest PL","WorkNest PL wyjaśnia formy pracy w Polsce: etat, praca z domu, zlecenie i B2B. Bez ofert i bez pośrednictwa.",
+page("about.html","O nas | AlignNimb","AlignNimb wyjaśnia formy pracy w Polsce: etat, praca z domu, zlecenie i B2B. Bez ofert i bez pośrednictwa.",
 head("O nas","O pracy w Polsce, po polsku.")+f'''
 <section><div class="wrap split">
-<div class="reveal"><h2>Dla kogo</h2><p>WorkNest PL to niezależny serwis o rynku pracy: branże, umowy i umiejętności. Dla osoby, która układa kolejny krok, albo dokłada niepełny etat, pracę z domu albo zlecenie do tego, co już ma. Nie jesteśmy urzędem, agencją zatrudnienia ani portalem ogłoszeń.</p>
+<div class="reveal"><h2>Dla kogo</h2><p>AlignNimb to niezależny serwis o rynku pracy: branże, umowy i umiejętności. Dla osoby, która układa kolejny krok, albo dokłada niepełny etat, pracę z domu albo zlecenie do tego, co już ma. Nie jesteśmy urzędem, agencją zatrudnienia ani portalem ogłoszeń.</p>
 <p>Godzin jest mało, rachunki są prawdziwe, a ogłoszenia piszą „elastycznie”, „B2B” i „do”. Każdy poradnik mówi, na czym praca polega, jak może wyglądać tydzień i co sprawdzić, zanim podpiszesz.</p></div>
 <div class="reveal"><h2>Jak piszemy</h2><div class="types">
 <div class="type" style="grid-template-columns:1fr"><div><h3>Od strony osoby, która czyta ogłoszenie</h3><p>Godziny, brutto i netto, rodzaj umowy, ZUS i to, od czego zacząć.</p></div></div>
@@ -465,9 +469,9 @@ head("O nas","O pracy w Polsce, po polsku.")+f'''
 </div></section>
 <section class="alt"><div class="wrap"><div class="head"><span class="eyebrow">Co znajdziesz</span><h2>Artykuły, porównania i kalkulator.</h2></div>
 <div class="btn-row"><a class="btn btn-primary" href="jobs.html">Formy pracy</a><a class="btn btn-ghost" href="knowledge-hub.html">Artykuły</a></div></div></section>
-<section><div class="wrap"><p class="notice" style="max-width:70ch">WorkNest PL podaje ogólne informacje o pracy w Polsce. To nie jest porada prawna, podatkowa ani kadrowa. Jesteśmy publikacją internetową z redakcją w Warszawie. Nie podajemy numeru telefonu, żeby nikt nie wziął go za infolinię urzędu.</p></div></section>''')
+<section><div class="wrap"><p class="notice" style="max-width:70ch">AlignNimb podaje ogólne informacje o pracy w Polsce. To nie jest porada prawna, podatkowa ani kadrowa. Jesteśmy publikacją internetową z redakcją w Warszawie. Nie podajemy numeru telefonu, żeby nikt nie wziął go za infolinię urzędu.</p></div></section>''')
 
-page("contact.html","Kontakt | WorkNest PL","Napisz do WorkNest PL: pytanie, korekta albo pomysł na artykuł o pracy w Polsce.",
+page("contact.html","Kontakt | AlignNimb","Napisz do AlignNimb: pytanie, korekta albo pomysł na artykuł o pracy w Polsce.",
 head("Kontakt","Pytanie, korekta albo pomysł.","Czytamy każdą wiadomość. Nie przysyłaj PESEL-u, serii dowodu, danych do banku ani kodów z mObywatel.")+f'''
 <section><div class="wrap split">
 <div>
@@ -489,22 +493,22 @@ head("Kontakt","Pytanie, korekta albo pomysł.","Czytamy każdą wiadomość. Ni
 <p class="notice">Nie prowadzimy infolinii rekrutacyjnej. W sprawie prawa pracy: Państwowa Inspekcja Pracy i Zielona Linia 19524. Przy oszustwie: cert.pl, a gdy pieniądze już wyszły, bank i Policja.</p></div>
 </div></section>''')
 
-page("disclaimer.html","Zastrzeżenie | WorkNest PL","Zastrzeżenie serwisu WorkNest PL o formach pracy w Polsce.",
+page("disclaimer.html","Zastrzeżenie | AlignNimb","Zastrzeżenie serwisu AlignNimb o formach pracy w Polsce.",
 head("Zastrzeżenie","Zastrzeżenie")+'''
 <section><div class="wrap article">
-<h2>Tylko informacja</h2><p>WorkNest PL publikuje ogólne informacje o niepełnym etacie, pracy z domu, pracy zdalnej, zleceniu, umowie o dzieło, działalności i pracy tymczasowej w Polsce. Nie jesteśmy agencją zatrudnienia. Nie publikujemy wakatów i nie rekrutujemy, nie selekcjonujemy ani nie kierujemy kandydatów.</p>
+<h2>Tylko informacja</h2><p>AlignNimb publikuje ogólne informacje o niepełnym etacie, pracy z domu, pracy zdalnej, zleceniu, umowie o dzieło, działalności i pracy tymczasowej w Polsce. Nie jesteśmy agencją zatrudnienia. Nie publikujemy wakatów i nie rekrutujemy, nie selekcjonujemy ani nie kierujemy kandydatów.</p>
 <h2>Bez obietnicy pracy i zarobku</h2><p>Nic na tej stronie nie obiecuje zatrudnienia ani wysokości dochodu. Stawki, godziny i warunki różnią się między pracodawcami i zmieniają się w czasie. Płaca minimalna i stawka godzinowa to ustawowe podłogi dla części umów, nie typowa oferta z ogłoszenia.</p>
 <h2>To nie jest porada</h2><p>Treści nie są poradą prawną, podatkową, kadrową ani finansową. Przepisy o pracy zdalnej, składkach i podatku się zmieniają. Potwierdź szczegóły w Państwowej Inspekcji Pracy, ZUS, Krajowej Administracji Skarbowej albo u osoby, która wykonuje taki zawód.</p>
 <h2>Linki</h2><p>Linkujemy do urzędów i do prywatnych serwisów ogłoszeniowych jako miejsc, w których ludzie szukają pracy. Nie prowadzimy tych serwisów i nie odpowiadamy za ich treść. Wzmianka nie oznacza współpracy ani partnerstwa.</p>
 <h2>Aktualność</h2><p>Staramy się poprawiać błędy. Nie gwarantujemy, że każde zdanie jest najświeższe. Jeśli coś się rozjechało, <a href="contact.html">napisz</a>.</p>
 </div></section>''')
 
-page("privacy.html","Prywatność | WorkNest PL","Jak WorkNest PL przetwarza dane osobowe zgodnie z RODO.",
+page("privacy.html","Prywatność | AlignNimb","Jak AlignNimb przetwarza dane osobowe zgodnie z RODO.",
 head("Prywatność","Prywatność","Ostatnia aktualizacja: 17 listopada 2026")+f'''
 <section><div class="wrap article">
-<p>WorkNest PL („my”) szanuje prywatność i przetwarza dane osobowe zgodnie z rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 („RODO”). Ta informacja mówi, co się dzieje, gdy korzystasz ze strony albo piszesz do nas.</p>
+<p>AlignNimb („my”) szanuje prywatność i przetwarza dane osobowe zgodnie z rozporządzeniem Parlamentu Europejskiego i Rady (UE) 2016/679 („RODO”). Ta informacja mówi, co się dzieje, gdy korzystasz ze strony albo piszesz do nas.</p>
 <h2>1. Kto jest administratorem</h2>
-<p>Administratorem danych podanych w wiadomości do redakcji jest wydawca serwisu WorkNest PL, publikacja internetowa z redakcją w Warszawie. Kontakt: {EMAIL}. Nie jesteśmy agencją zatrudnienia i nie prowadzimy bazy kandydatów.</p>
+<p>Administratorem danych podanych w wiadomości do redakcji jest wydawca serwisu AlignNimb, publikacja internetowa z redakcją w Warszawie. Kontakt: {EMAIL}. Nie jesteśmy agencją zatrudnienia i nie prowadzimy bazy kandydatów.</p>
 <h2>2. Jakie dane</h2>
 <p>Dane zbieramy tylko wtedy, gdy sam je podasz w formularzu albo w mailu. Mogą to być: imię, adres e-mail i treść wiadomości.</p>
 <p>Nie przysyłaj PESEL-u, serii i numeru dowodu, danych z mObywatel, kodów BLIK, numeru konta ani haseł. Nie poprosimy o nie.</p>
@@ -533,7 +537,7 @@ head("Prywatność","Prywatność","Ostatnia aktualizacja: 17 listopada 2026")+f
 <p>Gdy zmienimy tę informację, nowa wersja będzie na tej stronie razem z datą.</p>
 </div></section>''')
 
-page("thank-you.html","Dziękujemy | WorkNest PL","Dziękujemy za wiadomość do WorkNest PL.",
+page("thank-you.html","Dziękujemy | AlignNimb","Dziękujemy za wiadomość do AlignNimb.",
 head("Dziękujemy","Dziękujemy za wiadomość.","Odpowiemy na adres, z którego piszesz, gdy tylko przeczytamy.")+f'''
 <section><div class="wrap" style="max-width:720px">
 <p>W międzyczasie możesz czytać artykuły o rynku pracy w Polsce.</p>
@@ -547,4 +551,5 @@ for p in OUT.glob("*.html"):
     if p.name not in WRITTEN:
         p.unlink()
         print("removed", p.name)
+shutil.copyfile(ROOT / "favicon.svg", OUT / "favicon.svg")
 print("built", len(WRITTEN))

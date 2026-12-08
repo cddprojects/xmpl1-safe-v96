@@ -47,7 +47,7 @@
       var subj='Wiadomość ze strony'+(v('topic')?': '+v('topic'):'');
       var body='Imię: '+v('name')+'\nE-mail: '+v('email')+'\n\n'+v('msg');
       f.hidden=true;var okEl=document.getElementById('form-ok');okEl.hidden=false;okEl.focus();
-      window.location.href='mailto:kontakt@nimblyquest.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
+      window.location.href='mailto:kontakt@alignnimb.com?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);
     }
   });}
 
